@@ -145,7 +145,12 @@ tf.constant 함수는 `_create_op_internal`
 
 ### Stateful
 Stateful , Stateless 는  일반적으로 server-client 에서 자주 사용되는 용어 입니다. 
-Stateful 이란 서버가 client 의 상태를 저장하는 것이죠. Tensorflow 는 상태를 저장하기 위해 `Session` 방법을 사용합니다. 
+Stateful 이란 서버가 client 의 상태를 저장하는 것이죠. Tensorflow 는 Graph 상태를 저장하기 위해 `Session` 방법을 사용합니다. 
+(네 맞습니다. 보통 Web programming 에서 client 의 상태를 저장하기위해 사용되는 cookie , session에서 그 session 개념과 유사합니다.)
+지금은 tensorflow 2.x 버전이 나오면서 session의 기능이 뒤로 감쳐졌지만 그래도 해당 개념을 익히는것은 텐서플로우를 보다 깊게 조망할수 있는 
+기회를 줄거라 생각합니다. 
+tensorflow 1.x 버전의 코드를 사용하면서 stateful 이라는 개념이 무엇인지 살펴 보도록 하겠습니다. 
+
 
 
 
