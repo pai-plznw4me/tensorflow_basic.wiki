@@ -31,6 +31,31 @@ ML Application 을 만들기 위한 복잡한 제어 과정 및 기타 과정은
 
 ### Graph 
 Graph란 Node와 Edge로 이루어진 부분집합을 의미합니다. 
+> 그래프(영어: graph, 문화어: 그라프)는 일부 객체들의 쌍들이 서로 연관된 객체의 집합을 이루는 구조이다. 일련의 꼭짓점들과 그 사이를 잇는 변들로 구성된 조합론적 구조로 볼 수 있다. 그래프를 연구하는 수학의 분야를 그래프 이론이라고 한다. “그래프”라는 용어는 1878년 J. J. 실베스터에 의해 처음 사용되었다 [from wiki](https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%9E%98%ED%94%84_(%EC%88%98%ED%95%99))
+
+<p align=center>
+  <img src=https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/6n-graf.svg/440px-6n-graf.svg.png>
+</p>
+
+위 그림에서 보디는 동그라미를 `Node`라 부르고 노드와 노드를 연결하는 선을 `Edge` 라고 부릅니다. 
+Tensorflow 는 위 Graph을 활용해 알고리즘을 구현합니다. 
+Graph 속 노드는 특별히 `Operation` 이라고 부르고 , Edge 는 `Tensor` 라고 부릅니다. 
+
+알고리즘은 많은 연산 및 기능들로 구성되어 있습니다.   
+텐서플로우는 연산 및 기능을 Operation 으로 사용됩니다. 그리고 Operation 과 Operation 으로 연결되는 Edge 는 Tensor 라고 표현합니다. 
+그럼 Tensor와 Operation 이 정확히 무엇인지 살펴 봅시다. 
+
+#### Tensor 
+텐서플로우 공식 홈페이지에 [Tensor](https://www.tensorflow.org/guide/tensor)의 정의를 보면 아래와 같습니다. 
+> Tensors are multi-dimensional arrays with a uniform type (called a dtype). You can see all supported dtypes at tf.dtypes.DType.
+텐서플로우에서는 텐서를 다차원이면서 동시에 배열속 모든 element 의 DataType 이 동일한 배열 이라고 정의 하였습니다. 
+
+아래 예시를 쉽게 이해할 수 있습니다. 아래 그림을 보면 0차원 , 1차원, 2차원 ,3차원 텐서를 확인해 볼 수 있습니다. 
+![Imgur](https://i.imgur.com/M6wdjLS.png)
+(만약 차원을 파악하기 어렵다면 방법은 양끝 대괄호 개 수를 세는 것 입니다. 3차원은 양끝 대괄호의 개 수 가 3개입니다.)
+
+텐서플로우에서 우리는 데이터를 텐서로 표현합니다.
+#### Operation
 
 
 
