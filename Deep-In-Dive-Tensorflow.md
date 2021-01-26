@@ -27,6 +27,18 @@ ML Application 을 만들기 위한 복잡한 제어 과정 및 기타 과정은
 오른쪽 글의 HighLight 을 살펴 보면 
 텐서플로우로 구현된 알고리즘은 `stateful dataflow garph` 로 표현된다 라는 문장을 확인할 수 있습니다. 
 `stateful`, `dataflow`, `graph` 단어를 하나하나 살펴보면서 텐서플로우를 좀더 깊게 이해해 보도록 하겠습니다. 
+
+
+### Graph 
+Graph란 Node와 Edge로 이루어진 부분집합을 의미합니다. 
+
+
+
+### Dataflow
+
 ### Stateful
 Stateful , Stateless 는  일반적으로 server-client 에서 자주 사용되는 용어 입니다. 
-Stateful 이란 서버가 client 의 상태를 저장하는 것이죠. 
+Stateful 이란 서버가 client 의 상태를 저장하는 것이죠. Tensorflow 는 상태를 저장하기 위해 `Session` 방법을 사용합니다. 
+
+
+
