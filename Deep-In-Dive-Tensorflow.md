@@ -53,12 +53,58 @@ Graph 속 노드는 특별히 `Operation` 이라고 부르고 , Edge 는 `Tensor
 아래 예시를 쉽게 이해할 수 있습니다. 아래 그림을 보면 0차원 , 1차원, 2차원 ,3차원 텐서를 확인해 볼 수 있습니다. 
 ![Imgur](https://i.imgur.com/M6wdjLS.png)
 (만약 차원을 파악하기 어렵다면 방법은 양끝 대괄호 개 수를 세는 것 입니다. 3차원은 양끝 대괄호의 개 수 가 3개입니다.)
-
 텐서플로우에서 우리는 데이터를 텐서로 표현합니다.
-#### Operation
+아래와 같은 예시가 있다면 우리는 데이터를 아래와 같이 텐서로 표현할 수 있습니다. 
 
+| Cancer size | Age | label     |
+|-------------|-----|-----------|
+| 9           | 3   | malignant |
+| 8           | 9   | benign    |
+| 2           | 2   | benign |
 
+```python 
+import tensorflow as tf 
+data = tf.constant([[9, 3, 1], [8, 2, 0], [2, 2, 0]])
 
+print(x)
+# >>> <tf.Tensor: shape=(3, 3), dtype=int32, numpy=
+# array([[9, 3, 1],
+#        [8, 2, 0],
+#        [2, 2, 0]], dtype=int32)>
+
+```
+#### Operation 
+텐서플로우 Node 을 Operation 이라고 부릅니다. 텐서플로우에서 [Opearation](https://www.tensorflow.org/api_docs/python/tf/Operation) 의 정의를 살펴 보겠습니다.
+> An Operation is a node in a tf.Graph that takes zero or more Tensor objects as input, and produces zero or more Tensor objects as output. Objects of type Operation are created by calling a Python op constructor (such as tf.matmul) within a tf.function or under a tf.Graph.as_default context manager.
+
+요약 하자면 Operation 은 input 으로 Tensor을 **0**개 이상 받을수 있고 출력 또한 **0**개 이상의 Tensor을 출력으로 내보낼수 있다. 
+라고 이야기 하고 있습니다. 좀 더 생각해 보면 Operation은 입력으로 아무것도 받지 않을수 있지만 받는다면 텐서를 받는다. 그리고 
+출력 또한 아무것도 출력하지 않을수 있지만 출력을 한다면 하나 이상의 텐서를 출력한다. 라고 이야기 합니다. 
+즉 이뜻은 Operation의 주요 기능은 텐서를 계산하거나 연산하는 기능을 가지고 있다는 것을 의미합니다. 
+
+예를 들어보자면
+가령 3 + 2 를 해본다고 했을 때 
+
+순차적으로 생각해 보면 아래와 같습니다. 
+3이라는 상수를 만들어야 하고 
+2라는 상수를 만들어야 하고 
+3과 2를 더하는 연산을 수행해야 합니다. 
+
+이를 Tensorflow 로 구현하면 아래와 같습니다. 
+
+```
+# 3이라는 상수를 만듭니다.
+a = tf.constant(3)
+# 2이라는 상수를 만듭니다.
+b = tf.constant(2)
+# a, b를 더합니다. 
+c = tf.add(a, b)
+```
+
+위 코드에서 `tf.constant` 함수는 입력으로 숫자를 받고 해당 숫자를 Tensor로 변환하는 기능을 합니다. 
+즉 기능을 하기에 위 함수는 `Operation` 을 생성하는 기능을 가지고 있다는 것을 알 수 있습니다. 
+
+그리고 출력으로 하나의 텐서를 출력합니다. 
 ### Dataflow
 
 ### Stateful
