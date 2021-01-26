@@ -13,8 +13,8 @@ Deep In dive Tensorfow
 현재 와서 텐서플로우는 여러가지 기능들이 추가 됨으로서 플랫폼으로 소개 되고 있지만 
 기본적으로 Tensorflow 는 Deep Learning 을 위한 Framework 라고 생각해도 무방합니다. 
 즉, 텐서플로우는 유저가 쉽게 ML Application 구현 하도록 뼈대 및 뼈대에다 살을 붙이기 위한 여러가지 도구들을 제공합니다. 
-ML Application 을 만들기 위한 복잡한 과정은 제어과정은 Tensorflow 가 처리하고 
-유저는 만들고자 하는 알고리즘에만 집중할 수 있도록 함으로서 효율적이고 능률적으로 Application을 만들수 있게 도와 줍니다. 
+ML Application 을 만들기 위한 복잡한 제어 과정 및 기타 과정은(state 관리 , auto diff 등) Tensorflow가 뒷단에서 처리하고
+유저는 만들고자 하는 알고리즘에만 집중할 수 있도록 함으로서 효율적이고 능률적으로 ML Application을 만들수 있게 도와 줍니다. 
 
 
 
