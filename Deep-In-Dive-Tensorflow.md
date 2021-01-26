@@ -133,13 +133,16 @@ def constant(value, dtype=None, shape=None, name="Const"):
 ```
 
 여기서 주의 깊게봐야 봐야 할 코드는 아래 코드 입니다. 
+해당 코드를 살펴 보면 외부에 보이지 않으면서 내부적으로 operation 을 생성한다는 것을 알 수 있습니다.
+그리고 graph instance 의 method인것을 보아 graph 에 operation 을 추가한다. 라는 것을 알 수 있습니다. 
+single underscore 임으로 외부 사용자에게 보여지지 않은 함수임을 알수 있습니다. 
+이는 즉 텐서플로우가 operation 생성은 tensorflow 가 제공하는 op.constructor 을 사용해 operation 을 생성하는것을 
+의도하고 있음을 살펴 볼수 있습니다. 
 tf.constant 함수는 `_create_op_internal`
 ```
   const_tensor = g._create_op_internal(  # pylint: disable=protected-access
       "Const", [], [dtype_value.type], attrs=attrs, name=name).outputs[0]
 ``` 
-
-
 그리고 출력으로 하나의 텐서를 출력합니다. 
 ### Dataflow
 
