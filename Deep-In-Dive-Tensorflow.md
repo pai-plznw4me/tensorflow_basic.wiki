@@ -147,6 +147,20 @@ single underscore 임으로 외부 사용자에게 보여지지 않은 함수임
 
 그리고 해당 함수(`_create_op_internal`)의 outputs 로는 여러개의 tensor 가 생성됨을 파악할 수 있습니다. 
 ### Dataflow
+왜 Tensorflow 을 Dataflow 라고 할까요?
+해당 사유에 대해 생각해 보겠습니다. 
+우리는 tensor 부분에서 data 을 tensor로 표현 할 수 있나는 것을 배웠습니다. 
+즉 이뜻은 data 가 흐른다, Tensor 가 흐른다로 이해 할 수 있습니다. 
+그럼 어디로 흐를까? 라고 생각할 수 있는데 그것은 바로 operation 과 operation 사이를 흐른다 라는 것 입니다. 
+즉 Tensorflow 는 operation 과 operation 사이를 tensor가 흐르게 합니다. 
+
+흐른다라는 개념이 모호하게 느껴질수 있는데 아래 예시를 보면서 보다 자세히 설명 하도록 하겠습니다. 
+
+하지만 단순한 graph 개념에서는 연결된 노드 사이의 순서는 결정 되지 않습니다. 단순히 연결 되어 있을 뿐이죠. 
+그래서 Tensorflow 에서는 어떤 노드가 먼저 실행 되어야 하는 dependnecy을 지정 합니다. 
+(❖ 물론 이 개념도 tensorflow 2.x 오면서 tensorflow 자체에서 처리하게 됩니다.)
+
+
 
 
 ### Stateful
