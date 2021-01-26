@@ -155,13 +155,24 @@ single underscore 임으로 외부 사용자에게 보여지지 않은 함수임
 즉 Tensorflow 는 operation 과 operation 사이를 tensor가 흐르게 합니다. 
 
 흐른다라는 개념이 모호하게 느껴질수 있는데 아래 예시를 보면서 보다 자세히 설명 하도록 하겠습니다. 
+![Imgur](https://i.imgur.com/yAS96tE.png)
+위 그래프에서 가령 tensor d 을 생성한다고 가정 했을때   
+tensor d 을 수행하기 위해 tensor a, b 을 생성해야 하고   
+생성된 tensor a, b는 아래 그림과 같이 + operation 으로 흘러가야 합니다.   
+![Imgur](https://i.imgur.com/2vWfUiC.png)
+
+반면 tensor d 를 생성할 시 필요 없는 tensor c 는 생성되지 않습니다. 
+이 점이 바로 tensorflow 의 dataflow 특징을 보여줍니다. 
+특정 operation나 tensor 을 실행 하기 위해 필요한 노드나 텐서들만 수행 한다는 점이죠. 
+(❖ 물론 이 개념도 tensorflow 2.x 오면서 graph 을 작게 작게 쪼개면서 해당 특징들이 유저들에게 두두러져 보이지 않습니다. )
 
 하지만 단순한 graph 개념에서는 연결된 노드 사이의 순서는 결정 되지 않습니다. 단순히 연결 되어 있을 뿐이죠. 
 그래서 Tensorflow 에서는 어떤 노드가 먼저 실행 되어야 하는 dependnecy을 지정 합니다. 
 (❖ 물론 이 개념도 tensorflow 2.x 오면서 tensorflow 자체에서 처리하게 됩니다.)
+지정된 순서에 따라 노드를 실행하고 다음 노드로 tensor을 흘려주게 됩니다.
 
-
-
+우리는 이 과정들을 통해 tensorflow가 차용하고 있는 dataflow 개념에 대해 배우고 
+해당 개념을 통해 텐서플로우를 보다 깊게 이해할 수 있었습니다. 
 
 ### Stateful
 Stateful , Stateless 는  일반적으로 server-client 에서 자주 사용되는 용어 입니다. 
