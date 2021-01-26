@@ -85,10 +85,10 @@ print(x)
 예를 들어보자면
 가령 3 + 2 를 해본다고 했을 때 
 
-순차적으로 생각해 보면 아래와 같습니다. 
-3이라는 상수를 만들어야 하고 
-2라는 상수를 만들어야 하고 
-3과 2를 더하는 연산을 수행해야 합니다. 
+순차적으로 생각해 보면 아래와 같습니다.   
+3이라는 상수를 만들어야 하고   
+2라는 상수를 만들어야 하고   
+3과 2를 더하는 연산을 수행해야 합니다.   
 
 이를 Tensorflow 로 구현하면 아래와 같습니다. 
 
@@ -102,7 +102,43 @@ c = tf.add(a, b)
 ```
 
 위 코드에서 `tf.constant` 함수는 입력으로 숫자를 받고 해당 숫자를 Tensor로 변환하는 기능을 합니다. 
-즉 기능을 하기에 위 함수는 `Operation` 을 생성하는 기능을 가지고 있다는 것을 알 수 있습니다. 
+즉 **기능**을 하기에 위 텐서플로우 함수는 `Operation` 을 생성하는 기능을 가지고 있다는 것을 알 수 있습니다. 
+그리고 한 가지 생각을 더하자면 해당 Operation 의 출력값을 return 하는 것 도 알수 있습니다. 
+
+코드를 보면서 생각해 봅시다.(안봐도 괜찮습니다.)
+``` python 
+@tf_export("constant", v1=[])
+def constant(value, dtype=None, shape=None, name="Const"):
+  
+  # ...(생략)
+  
+  g = ops.get_default_graph() 
+  tensor_value = attr_value_pb2.AttrValue()
+  tensor_value.tensor.CopyFrom(
+      tensor_util.make_tensor_proto(
+          value, dtype=dtype, shape=shape, verify_shape=verify_shape,
+          allow_broadcast=allow_broadcast))
+  dtype_value = attr_value_pb2.AttrValue(type=tensor_value.tensor.dtype)
+  attrs = {"value": tensor_value, "dtype": dtype_value}
+  const_tensor = g._create_op_internal(  # pylint: disable=protected-access
+      "Const", [], [dtype_value.type], attrs=attrs, name=name).outputs[0]
+
+  if op_callbacks.should_invoke_op_callbacks():
+    callback_outputs = op_callbacks.invoke_op_callbacks(
+        "Const", tuple(), attrs, (const_tensor,), op_name=name, graph=g)
+    if callback_outputs is not None:
+      const_tensor, = callback_outputs
+  return const_tensor
+
+```
+
+여기서 주의 깊게봐야 봐야 할 코드는 아래 코드 입니다. 
+tf.constant 함수는 `_create_op_internal`
+```
+  const_tensor = g._create_op_internal(  # pylint: disable=protected-access
+      "Const", [], [dtype_value.type], attrs=attrs, name=name).outputs[0]
+``` 
+
 
 그리고 출력으로 하나의 텐서를 출력합니다. 
 ### Dataflow
