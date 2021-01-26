@@ -16,5 +16,17 @@ Deep In dive Tensorfow
 ML Application 을 만들기 위한 복잡한 제어 과정 및 기타 과정은(state 관리 , auto diff 등) Tensorflow가 뒷단에서 처리하고
 유저는 만들고자 하는 알고리즘에만 집중할 수 있도록 함으로서 효율적이고 능률적으로 ML Application을 만들수 있게 도와 줍니다. 
 
+## 조금만 더 깊게 Tensorlfow 바라보기
+텐서플로우를 이해하기 위해 Tensorflow 을 설명한 [논문](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45166.pdf)을 한번 열어 봅시다. 
 
+![Imgur](https://i.imgur.com/htfjVCT.png)
+논문에 소개하는 텐서플로우는 ML 모델 구현과 ML 알고리즘의 인터페이스라고 소개 하고 있습니다. 
+즉 사용자가 생각하는 알고리즘을 구현 할 수 있도록 해주는 부분을 Tensorflow 가 담당하고 있다라는 것 입니다. 
+또한 텐서플로우로 구현된 알고리즘은 여러 시스템(heterogeneous)에 바로 적용하다라고 이야기 합니다.(모바일이든 컴퓨터든 임베디드 기기던 상관없이)
 
+오른쪽 글의 HighLight 을 살펴 보면 
+텐서플로우로 구현된 알고리즘은 `stateful dataflow garph` 로 표현된다 라는 문장을 확인할 수 있습니다. 
+`stateful`, `dataflow`, `graph` 단어를 하나하나 살펴보면서 텐서플로우를 좀더 깊게 이해해 보도록 하겠습니다. 
+### Stateful
+Stateful , Stateless 는  일반적으로 server-client 에서 자주 사용되는 용어 입니다. 
+Stateful 이란 서버가 client 의 상태를 저장하는 것이죠. 
