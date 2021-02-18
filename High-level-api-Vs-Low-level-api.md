@@ -64,6 +64,3 @@ bias 의 초기값이 0.0 으로 되어 있다는 것을 알 수 있습니다.
 init_w = tf.random.normal(mean=0.0, stddev=1.0, shape=(784, 64))
 init_b = tf.zeros((64))
 ```
-
-
-
