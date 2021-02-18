@@ -1,4 +1,5 @@
-`Tensorflow 2.x` 버전으로 업데이트 되면서 `Tensorflow` 는 `Eager Excution` 이라는 `Tensorflow 1.x` 에 없던 새로운 개념을 도입합니다. 
+`Tensorflow 2.x` 버전으로 업데이트 되면서  
+`Tensorflow` 는 `Eager Excution` 이라는 `Tensorflow 1.x` 에 없던 새로운 개념을 도입합니다. 
 
 기존의 `Tensorflow 1.x` 은 `Graph` 을 생성 한 후  
 해당 그래프와 연결된 `Session` 을 생성하고 `Session` 을 통해 실행하고자 하는 `Tensor` 또는 `Operation` 을 수행해 원하는 결과를 얻는 과정을 수행 하였습니다.  
@@ -22,20 +23,24 @@ sess = tf.Session(graph=g)
 sess.run(c)
 ```
 
-위 예제에서 4가지 단계로 원하는 결과를 얻는것을 확인할 수 있습니다. 
-1. Graph 생성 
-2. Graph 에 노드 및 텐서 추가
-3. Session 생성 및 Session과 Graph 연동
-4. 수행하고 자 하는 tensor 수행 
+위 예제에서 4가지 단계로 `Tensorflow 1.x` 가 수행되는 것을 알수 있습니다. 
 
-하지만 Tensorflow 1.x 의 코드 구현 방식은 Python 의 장점을 충분히 살리지 못하는 단점이 있습니다.  
-Python 은 Interpreter 언어로서 실행 결과를 바로바로 알수 있습니다.  
+1. `Graph` 생성 
+2. `Graph` 에 노드 및 텐서 추가
+3. `Session` 생성 및 `Session`과 `Graph` 연동
+4. 수행하고 자 하는 `Tensor` 수행 
+
+하지만 `Tensorflow 1.x` 의 코드 구현 방식은 Python 의 장점을 충분히 살리지 못하는 단점이 있습니다.  
+Python 은 `Interpreter` 언어로서 실행 결과를 바로바로 알수 있습니다.  
 이를 통해 디버그도 매우 편하다는 장점을 가지고 있습니다.  
 
-하지만 Graph 을 모두 생성한 후 Session 을 통해 원하는 결과를 얻어야 하는 Tensorflow 1.x는 
-바로 바로 결과를 확인할 수 없습니다. 
+하지만 `Graph` 을 모두 생성한 후 `Session` 을 통해 원하는 결과를 얻어야 하는 `Tensorflow 1.x`는 
+바로 바로 **결과를 확인할 수 없습니다.** 
+이는 코드 디버그를 어렵게 합니다. 
 
-또한 Pycharm IDE Debug 모드를 통해서도 각 텐서의 중요한 shape 정보등을 알수 없기 때문에 
-Debug 에 매우 불리한 단점을 가지고 있습니다. 
+<p align=center>
+<a href="https://imgur.com/PQXCrZ3"><img src="https://i.imgur.com/PQXCrZ3.png" title="source: imgur.com" height=600/></a>
+</p>
+
 
 
