@@ -1,3 +1,6 @@
+# Tensorflow Eager Excution Vs Graph
+
+## 1. 옛날 옛적 Tensorflow 1.x 에서는 
 `Tensorflow 2.x` 버전으로 업데이트 되면서  
 `Tensorflow` 는 `Eager Excution` 이라는 `Tensorflow 1.x` 에 없던 새로운 개념을 도입합니다. 
 
@@ -13,7 +16,7 @@ g = tf.Graph()
 # add node, tensor to graph 
 with g.as_default():
   a = tf.constant(3)
-  b = tf.constant(3)
+  b = tf.constant(5)
   c = a + b
 
 # create session with graph g 
@@ -42,5 +45,20 @@ Python 은 `Interpreter` 언어로서 실행 결과를 바로바로 알수 있�
 <a href="https://imgur.com/PQXCrZ3"><img src="https://i.imgur.com/PQXCrZ3.png" title="source: imgur.com" height=600/></a>
 </p>
 
+## Tensorflow 2.x Eager Excution Mode 
 
+Tensorflow 2.x 버전에서는 Tensorflow 1.x 의 단점을 극복하고자 [`Eager execution`](https://www.tensorflow.org/guide/eager) 기능을 기본 모드로 제공합니다.  
+Eager Execution 모드는 Graph을 생성하지 않고 계산값을 바로바로 알려주는 명령형(imperative) 프로그래밍 환경입니다.  
 
+Eager Execution 모드는 python 코드를 작동시키는 일반적인 과정과 매우 유사합니다. 
+즉 한줄 한줄 바로 실행하면서 바로 결과를 확인해 볼 수 있습니다. 
+
+```python 
+a = tf.constant(3)
+b = tf.constant(5)
+c = a + b
+```
+
+<p align=center>
+<a href="https://imgur.com/PQXCrZ3"><img src="https://i.imgur.com/zKRoaYq.png" title="source: imgur.com" height=300/></a>
+</p>
