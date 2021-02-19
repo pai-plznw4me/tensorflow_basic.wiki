@@ -62,3 +62,35 @@ c = a + b
 <p align=center>
 <a href="https://imgur.com/PQXCrZ3"><img src="https://i.imgur.com/zKRoaYq.png" title="source: imgur.com" height=300/></a>
 </p>
+
+
+## Eager Execution Vs Graph 
+
+1. 노드 및 텐서 관리 
+Tensorflow는 Graph에 등록되어 있는 변수를 이름으로 관리합니다. 
+
+가령 
+```python 
+tf.constant(3, name='Const')
+```
+위 구문을 실행(`op constructor`)하면  
+상수를 생성하는 `Operation` 을 생성하고 상수 텐서를 반환합니다.  
+Operation 에서 출력되는 텐서에 **고유한 이름**을 부여합니다.  
+(※ 변수 관리 방법은 이 포스트를 참조하세요. )
+
+Graph 의 텐서 및 노드 관리 방법은 장점과 단점을 동시에 가지고 있는데   
+장점은 고유한 이름으로 변수 관리를 하기 때문에 해당 텐서 및 노드의 이름을  
+알면 굳이 파이썬 변수에 등록하지 않아도 된다는 점 입니다. 
+
+아래 코드를 보면 보다 직관적으로 이해 할 수 있습니다. 
+```
+# create const tensor
+tf.constant(3, name='const')
+
+# get tensor 
+tf.get_default_graph().get_tensor_by_name('const:0'
+```
+
+
+하지만 
+
