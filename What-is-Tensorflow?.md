@@ -1,5 +1,5 @@
-Deep in dive Tensorflow  
-이 포스트는 텐서플로우를 좀 더 깊게 알아보기 위한 포스트 입니다.  
+**Deep in dive Tensorflow** 연재 글의 첫번째 포스트 입니다.    
+Deep In Dive Tensorflow 연재는 텐서플로우를 좀 더 깊게 알아보기 위한 목적으로 제작되고 있습니다.    
 해당 포스트는 [tensorflow 공식 홈페이지](https://www.tensorflow.org/) 및 [tensorflow github](https://github.com/tensorflow/tensorflow) 을 기반으로 제작 되었습니다. 
 
 ## 1. Tensorflow란? 
