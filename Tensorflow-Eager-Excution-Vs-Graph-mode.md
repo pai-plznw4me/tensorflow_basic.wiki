@@ -81,9 +81,12 @@ tf.constant(3, name='const')
 ```
 위 코드를 수행하게 되면 이름이 'const'인 `operation`과 이름이 'const:0' `텐서`를 만들게 됩니다.  
 그렇기에 python 변수에 결과를 않아도 우리는 `tensor` 또는 `operation`을 호출 할 수 있습니다.   
+아래 코드를 통해 확인해 보겠습니다. 
 
 ```python
-# 
+tf.constant(3, name='const')
+
+# tensorflow version 1.x
 g = tf.get_default_graph()
 
 # call 'const:0' tensor
@@ -96,11 +99,14 @@ g.get_operation_by_name('const')
 Graph는 노드와 텐서에 고유한 이름을 부여하고 그 이름으로 텐서와 노드를 관리하기 때문에 
 알면 굳이 파이썬 변수에 등록하지 않아도 된다는 점 입니다.   
 
-아래 코드를 보면 보다 직관적으로 이해 할 수 있습니다. 
-```
-# create const tensor
-tf.constant(3, name='const')
+### Eager Execution
+반면 Eager Execution은 파이썬 변수를 통해 Tensor을 관리합니다. 
 
-# get tensor 
-tf.get_default_graph().get_tensor_by_name('const:0'
 ```
+a = tf.constant(3, name='const')
+```
+
+## 
+
+
+
