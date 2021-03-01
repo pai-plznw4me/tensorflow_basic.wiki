@@ -175,12 +175,104 @@ tensor d 을 수행하기 위해 tensor a, b 을 생성해야 하고
 해당 개념을 통해 텐서플로우를 보다 깊게 이해할 수 있었습니다. 
 
 ### Stateful
-Stateful , Stateless 는  일반적으로 server-client 에서 자주 사용되는 용어 입니다. 
-Stateful 이란 서버가 client 의 상태를 저장하는 것이죠. Tensorflow 는 Graph 상태를 저장하기 위해 `Session` 방법을 사용합니다. 
-(네 맞습니다. 보통 Web programming 에서 client 의 상태를 저장하기위해 사용되는 cookie , session에서 그 session 개념과 유사합니다.)
-지금은 tensorflow 2.x 버전이 나오면서 session의 기능이 뒤로 감쳐졌지만 그래도 해당 개념을 익히는것은 텐서플로우를 보다 깊게 조망할수 있는 
-기회를 줄거라 생각합니다. 
-tensorflow 1.x 버전의 코드를 사용하면서 stateful 이라는 개념이 무엇인지 살펴 보도록 하겠습니다. 
+Stateful , Stateless 는  일반적으로 server-client 에서 자주 사용되는 용어 입니다.  
+Stateful 이란 서버가 client 의 상태를 저장하는 것이죠.  
+Tensorflow 는 Graph 상태를 저장하기 위해 `Session` 방법을 사용합니다.    
+(네 맞습니다. 보통 Web programming 에서 client 의 상태를 저장하기위해 사용되는 cookie , session에서 그 session 개념과 유사합니다.)  
+지금은 tensorflow 2.x 버전이 나오면서 session의 기능이 뒤로 감쳐졌지만 
+그래도 해당 개념을 익히는것은 텐서플로우를 보다 깊게 조망할수 있는 기회를 줄거라 생각합니다.  
+tensorflow 1.x 버전의 코드를 사용하면서 Tensorflow 에서 stateful 이라는 개념이 어떻게 사용되는지 파악해 보도록 하겠습니다.   
+
+
+Graph 정의 시에는 실제 값이 생성 되지 않습니다. 
+단순히 어떤 Tensor가 어떤 Operation 으로 흘러갈지를 결정할 뿐이죠.  
+Python 은 Interpreter 언어이고 바로 바로 값들이 출력됩니다.   
+하지만 Tensorflow 1.x 코드는 바로바로 값을 생성하지 않습니다.   
+(해당 포스트에서는 Tensorflow eager excution 은 고려하지 않습니다.)   
+
+예시를 들어 보겠습니다. 
+아래 그림에서 2개의 Random Variable(정규 분포)을 생성합니다. 그리고 그 두개의 변수를 더하는 간단한 Graph 입니다.  
+이 때 Graph 을 생성한다고 해서 텐서(a, b, c)에 값이 들어가 있지 않습니다.  
+
+![Imgur](https://i.imgur.com/gRLKzTt.png)
+
+
+```python
+a_init = tf.random.normal(shape=[])
+a = tf.Variable(a_init)
+
+b_init = tf.random.normal(shape=[])
+a = tf.Variable(b_init)
+
+c = tf.add(a, b)
+print(a, b, c)
+```
+
+graph 을 만든다는 것은 단순히 어떤 텐서가 어떤 operation 에 들어가고 출력되는지를 정의 할 뿐입니다.  
+실제로 Graph 의 각 요소를 구동시키고 값을 얻어낼려면 Graph를 실행하는 Session 을 생성해야 합니다.  
+아래 코드에서 Session 을 instance 을 생성하고 tensor c 을 실행 시켜 봅니다. 
+![Imgur](https://i.imgur.com/XjPlITV.png)
+
+위에서 본 것 처럼 Graph가 아니라 Session을 통해 Graph 의 실제 값들을 실행하고 Variable의 상태(state)를 저장 할 수 있습니다.  
+그렇기 때문에 Tensorflow 가 `stateful` 하다라고 말할 수 있습니다.  
+계속 변화하는 변수 상태의 값을 저장 할 수 있는 것이죠.   
+
+```
+# define graph 
+a_init = tf.random.normal(shape=[])
+a = tf.Variable(a_init)
+
+b_init = tf.random.normal(shape=[])
+a = tf.Variable(b_init)
+c = tf.add(a, b)
+
+# execute graph
+sess = tf.Session()
+sess.run(c)
+```
+이런 구조를 가지면 다양한 환경에서 이점이 많습니다. 
+아래 예시를 통해 어떤 이점이 있는지 살펴 봅니다. 
+
+하나의 Graph을 생성하고 여러개의 Session 을 생성해 사용 가능합니다.   
+이는 병렬처리에 매우 유용하게 사용되거나 해당 프로그램을 Web 서비스시 분산처리에 매우 유용하게 사용될수 있음을 알수 있습니다.    
+(실제로 Web programming 에서 Web Framework(ex. django)가 WAS 서버에서 작동되는 원리를 생각해보면 알수 있습니다.)  
+
+하나의 그래프를 여러개의 Session을 사용해 생성하는 코드를 생성해 봅니다. 
+
+![Imgur](https://i.imgur.com/xXk8zI2.png)
+
+
+```python
+%tensorflow_version 1.x
+import tensorflow as tf
+
+# Define graph 
+a_init = tf.random.normal(shape=[])
+a = tf.Variable(a_init)
+
+b_init = tf.random.normal(shape=[])
+a = tf.Variable(b_init)
+c = tf.add(a, b)
+
+
+# Generate Multi Session 
+sess1 = tf.Session()
+print(sess1.run(c))
+
+sess2 = tf.Session()
+print(sess2.run(c))
+
+sess3 = tf.Session()
+print(sess3.run(c))
+
+# >>> 1.3981419
+# -0.042078532
+# 0.48863256
+```
+여기서 매번 새로운 값을 생성하는 Random Variable 을 통해 각 Session 마다 다른 값들이 들어가 있는 것들을 확인해 볼 수 있습니다.  
+즉 Session 은 서로 분리되어 있으며 값들을 공유하지 않는다는 것들을 확인할수 있습니다. 
+이를 통해 하나의 그래프를 가지고 여러 유저에게 독립적인 서비스를 제공이 상당히 간단해 진것들을 확인 할 수 있습니다. 
+
 
 
 
