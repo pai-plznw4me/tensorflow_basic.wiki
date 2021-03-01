@@ -65,6 +65,7 @@ init_w = tf.random.normal(mean=0.0, stddev=1.0, shape=(784, 64))
 init_b = tf.zeros((64))
 ```
 
+## Sum-up
 1. high level api 로 작성해서 문제가 생길 이슈가 없다면 **가능하면 high level api 로 먼저 프로그램을 작성 하는 것이 바람직하다.** 
  - 모두가 알고 있는 변수명, 함수명 등을 통해 협업하기가 매우 수월해진다. 
  - 이미 검증된 코드임으로 유지 보수가 수월해진다. 
