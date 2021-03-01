@@ -1,14 +1,13 @@
 # Tensorflow Eager Execution Vs Graph  
-해당 포스트에서는 Tensorflow의 Eager execution 과 Graph 의 차이점을 아래 주제로 설명합니다.
+해당 포스트에서는 Tensorflow의 Eager execution 과 Graph execution의 차이점을 아래 주제로 설명합니다.
 
 - Debug 
 - 변수 관리
-- Tensorboard
 - Computation Speed
 
 
 ## Debug
-### Debug with Tensorflow 1.x 
+### Graph Execution Mode
 `Tensorflow 2.x` 버전으로 업데이트 되면서  
 `Tensorflow` 는 `Eager Excution` 이라는 `Tensorflow 1.x` 에 없던 새로운 개념을 도입합니다. 
 
@@ -55,7 +54,7 @@ Tensorflow 1.x 버전에서의 Debug 방법으로 `Tensorboard` 또는 `tfdbg`�
 
 
 
-### Debug with Tensorflow 2.x Eager Excution Mode 
+### Eager Execution mode
 
 Tensorflow 2.x 버전에서는 Tensorflow 1.x 의 단점을 극복하고자 [`Eager execution`](https://www.tensorflow.org/guide/eager) 기능을 기본 모드로 제공합니다.  
 Eager Execution 모드는 Graph을 생성하지 않고 계산값을 바로바로 알려주는 명령형(imperative) 프로그래밍 환경입니다.  
@@ -72,7 +71,7 @@ c = a + b
 
 그렇기에 위 그림처럼 텐서 안에 있는 값들을 바로바로 확인 가능합니다. 
 
-## Eager Execution Vs Graph 
+## 변수 관리
 
 ### Graph 
 Tensorflow Graph의 모든 `노드`와 `텐서`에는 고유한 이름을 가지고 있습니다.  
@@ -106,7 +105,116 @@ Graph는 노드와 텐서에 고유한 이름을 부여하고 그 이름으로 �
 a = tf.constant(3, name='const')
 ```
 
-## 
+## Computation Speed
+계산 스피드는 Graph 가 Eager Execution 보다 빠릅니다.  
+eager execution 은 line-by-line 으로 한줄한줄 실행하지만  
+graph execution 은 compile 을 통해 효율적으로 그래프를 build 하고 수행하기 때문에 eager execution 보다 빠르게 수행 됩니다.  
+
+8층 짜리 Dense Layer 을 만든후 수행해 보면서 속도를 확인해봅니다. 
+
+
+```python 
+# tensorflow 2.x eager Execution
+import tensorflow as tf 
+import numpy as np 
+import time 
+from tqdm import tqdm
+
+# load MNIST Dataset 
+train_data, test_data = tf.keras.datasets.mnist.load_data()
+(train_xs, train_ys) = train_data
+train_xs = train_xs.reshape([-1, 784])
+train_xs = train_xs.astype(np.float32)
+
+# Generate W, b
+def generate_w_b(in_, out):
+  w_init = tf.random.normal([in_, out])
+  w = tf.Variable(w_init, dtype=tf.float32)
+  b_init = tf.zeros(out)
+  b = tf.Variable(b_init,dtype=tf.float32)
+  return w, b
+
+w1, b1 = generate_w_b(784, 128)
+w2, b2 = generate_w_b(128, 128)
+w3, b3 = generate_w_b(128, 128)
+w4, b4 = generate_w_b(128, 10)
+
+# Run Dense Layer , 100 times
+s = time.time()
+for i in tqdm(range(100)):
+    layer = train_xs
+
+    z1 = tf.matmul(layer, w1) + b1
+    a1 = tf.nn.relu(z1)
+
+    z2 = tf.matmul(a1, w2) + b2
+    a2 = tf.nn.relu(z2)
+
+    z3 = tf.matmul(a2, w3) + b3
+    a3 = tf.nn.relu(z3)
+
+    logits = tf.matmul(a3, w4) + b4
+
+print('Consume time : {}'.format(time.time() - s))
+# >>> 100%|██████████| 100/100 [00:31<00:00,  3.22it/s] Consume time : 31.025146961212158
+
+```
+
+### 
+연산이 수행되는 부분을 Graph 로 변환후 연산합니다. 
+```python 
+# tensorflow 2.x Graph Execution
+import tensorflow as tf 
+import numpy as np 
+import time 
+from tqdm import tqdm
+
+# load MNIST Dataset 
+train_data, test_data = tf.keras.datasets.mnist.load_data()
+(train_xs, train_ys) = train_data
+train_xs = train_xs.reshape([-1, 784])
+train_xs = train_xs.astype(np.float32)
+
+# Generate W, b
+def generate_w_b(in_, out):
+    w_init = tf.random.normal([in_, out])
+    w = tf.Variable(w_init, dtype=tf.float32)
+    b_init = tf.zeros(out)
+    b = tf.Variable(b_init,dtype=tf.float32)
+    return w, b
+
+w1, b1 = generate_w_b(784, 128)
+w2, b2 = generate_w_b(128, 128)
+w3, b3 = generate_w_b(128, 128)
+w4, b4 = generate_w_b(128, 10)
+
+# Run Dense Layer, 100 times
+@tf.function
+def graph_execution(layer):
+    z1 = tf.matmul(layer, w1) + b1
+    a1 = tf.nn.relu(z1)
+
+    z2 = tf.matmul(a1, w2) + b2
+    a2 = tf.nn.relu(z2)
+
+    z3 = tf.matmul(a2, w3) + b3
+    a3 = tf.nn.relu(z3)
+
+    logits = tf.matmul(a3, w4) + b4
+
+# execute Graph, 100 times 
+s = time.time()
+for i in tqdm(range(100)):
+    graph_execution(train_xs)
+print('Consume time : {}'.format(time.time() - s))
+# >>> 100%|██████████| 100/100 [00:00<00:00, 847.78it/s] Consume time : 0.12074828147888184
+```
+
+속도가 `Eager Execution mode` 와 `Graph Execution Mode` 가 약 266배 정도 차이가 나는것을 확인할 수 있습니다. 
+
+
+
+
 
 
 
