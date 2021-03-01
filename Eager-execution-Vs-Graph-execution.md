@@ -110,9 +110,9 @@ a = tf.constant(3, name='const')
 eager execution 은 line-by-line 으로 한줄한줄 실행하지만  
 graph execution 은 compile 을 통해 효율적으로 그래프를 build 하고 수행하기 때문에 eager execution 보다 빠르게 수행 됩니다.  
 
-8층 짜리 Dense Layer 을 만든후 수행해 보면서 속도를 확인해봅니다. 
+4층 짜리 Dense Layer 을 만든후 수행해 보면서 속도를 확인해봅니다. 
 
-
+### Eager execution mode
 ```python 
 # tensorflow 2.x eager Execution
 import tensorflow as tf 
@@ -160,7 +160,7 @@ print('Consume time : {}'.format(time.time() - s))
 
 ```
 
-### 
+### Graph execution mode
 연산이 수행되는 부분을 Graph 로 변환후 연산합니다. 
 ```python 
 # tensorflow 2.x Graph Execution
@@ -212,6 +212,13 @@ print('Consume time : {}'.format(time.time() - s))
 
 속도가 `Eager Execution mode` 와 `Graph Execution Mode` 가 약 266배 정도 차이가 나는것을 확인할 수 있습니다. 
 
+
+## Sum-up
+`Tensorflow` 을 통해 연산(Computation)을 수행하는 방법은 크게 `Eager execution`, `Graph execution` 모드가 있습니다.   
+`Eager execution` 모드는 통해 기존에 사용했던 파이썬 변수 관리 방식을 사용할 수 있으며 Debug 모드를 사용 가능합니다.   
+하지만 Graph 모드보다 속도가 느립니다.   
+그렇기에 우리는 `Eager execution` 을 통해 먼저 돌아가는 코드를 만들고 이후  
+`eager Execution` 에서 `Computation` 부분을 `Graph Execution` 으로 바꾸는 코드 작업을 수행하게 됩니다.   
 
 
 
