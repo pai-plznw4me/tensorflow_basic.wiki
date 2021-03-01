@@ -1,4 +1,4 @@
-# Tensorflow Eager Execution Vs Graph  
+# Eager execution Vs Graph execution
 해당 포스트에서는 Tensorflow의 Eager execution 과 Graph execution의 차이점을 아래 주제로 설명합니다.
 
 - Debug 
