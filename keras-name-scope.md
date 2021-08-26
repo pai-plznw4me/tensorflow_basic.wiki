@@ -6,11 +6,11 @@ SimpleConvBlock 안에 conv_1 의 이름은 conv_1이다.
 
 tensorflow 와 같이 scope 형태로 적용되지 않는다. 
 
-```
+```python
 sbc = SimpleConvBlock(16, 3, 1, 'same', 'block1')
-``
-
 ```
+
+```python
 class SimpleConvBlock(tf.keras.layers.Layer):
     def __init__(self, filters, kernel_size, strides, padding, name, **kwargs):
             super(SimpleConvBlock, self).__init__(name=name, **kwargs)
