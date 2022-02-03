@@ -1,5 +1,3 @@
-# Gradient Update 
-
 # 1 
 ```python
 
