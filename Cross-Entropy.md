@@ -13,7 +13,14 @@ def crossentropy(y, y_hat):
 
 
 ## High api
-```
+```python
 def cee(y, y_hat):
     return tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(labels=y, logits=y_hat))
+```
+
+
+## Keras
+```python
+cce = tf.keras.losses.CategoricalCrossentropy()
+cce(y_true, y_pred).numpy()
 ```
