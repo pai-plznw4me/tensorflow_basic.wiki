@@ -5,6 +5,7 @@
 이런 변수들을 효율적으로 관리하기 위해 tf.Module 을 사용합니다. 
 
 tf.Module 들을 상속받은 클래스 내 모든 tf.Variables 들을 하나의 변수에 관리 할 수 있습니다.
+상위 tf.Module 을 상속받는 클래스에서 하위 tf.Module 을 상속받는 subclass 서브 모듈들도 관리할 수 있습니다.
 
 ### 사용 패턴 1 : static input
 
