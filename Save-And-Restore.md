@@ -63,6 +63,21 @@ is an internal TensorFlow user object
 
 
 # Keras 
+## Save 
+```python
+class SimpleDNN(tf.keras.models.Model):
+   ...
+
+simple_dnn = SimpleDNN()
+simple_dnn.save('best_model')
+```
+## Load
+```python
+tf.keras.models.load_model('best_model')
+```
+
+
+
 
 # Reference 
 [official guide](https://www.tensorflow.org/guide/intro_to_modules)
