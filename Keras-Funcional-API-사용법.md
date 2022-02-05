@@ -5,7 +5,7 @@ keras 기본 사용은 아래 3가지 설정으로 되어 있음
 1.  input node 설정(single input, multi input)
 2. layer 연결 또는 연산
 3. output 설정(single output, multi output)
-4. Model 생성
+4. Model 생성 및 실행
 
 5. Compile (for deep learning)
 
@@ -89,24 +89,111 @@ output2 = layer3
 
 1. single input, single output
 
+   ```python
+   from tensorflow.keras.models import Model
+   from tensorflow.keras.layers import Input, Dense
+   import tensorflow as tf
+   
+   input_ = Input(shape=[784])
+   layer1 = Dense(units=256, activation='relu')(input_)
+   layer2 = Dense(units=256, activation='relu')(layer1)
+   layer3 = Dense(units=10, activation='relu')(layer2)
+   output = layer3
+   
+   # model 생성 
+   model = Model(input_, output)
+   
+   # model 실행
+   x = tf.zeros(shape=[1, 784])
+   print(model(x))
+   print(model.predict(x))
+   
+   ```
+
+2. multi input, multi output
+
+   ```python
+   from tensorflow.keras.models import Model
+   from tensorflow.keras.layers import Input, Dense
+   import tensorflow as tf
+   
+   input_ = Input(shape=[784])
+   layer1 = Dense(units=256, activation='relu')(input_)
+   layer2 = Dense(units=256, activation='relu')(layer1)
+   layer3 = Dense(units=10, activation='relu')(layer2)
+   output = layer3
+   
+   # model 생성 
+   model = Model(input_, output)
+   
+   # model 실행
+   x = tf.zeros(shape=[1, 784])
+   print(model(x))
+   print(model.predict(x))
+   
+   ```
+
+
+
+### Model 실행 
+
+- 모델 실행 방법 
+  1. `__call__()` 
+  2. `Model.predict()`
+
+- multi input , single output
+
 ```python
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense
 import tensorflow as tf
 
-input_ = Input(shape=[784])
-layer1 = Dense(units=256, activation='relu')(input_)
-layer2 = Dense(units=256, activation='relu')(layer1)
-layer3 = Dense(units=10, activation='relu')(layer2)
-output = layer3
+input_1 = Input(shape=[784])
+layer1 = Dense(units=10, activation='relu')(input_1)
 
-# model 생성 
-model = Model(input_, output)
+input_2 = Input(shape=[784])
+layer2 = Dense(units=10, activation='relu')(input_2)
 
-# model 실행
+output = layer1 + layer2
+inputs = {"input_1": input_1, "input_2": input_2}
+model = Model(inputs, output)
+
 x = tf.zeros(shape=[1, 784])
-print(model(x))
-print(model.predict(x))
+input_values = {"input_1": x, "input_2": x}
+
+# model 실행 : __call__() => numpy 
+print(model.predict(input_values))
+
+# model 실행 : Model.predict() => tensor 
+print(model(input_values))
 
 ```
+
+
+
+###  Optional
+
+model 에 input 입력시 dictionary 로 입력 가능
+
+```python
+output = layer1 + layer2
+inputs = {"input_1": input_1, "input_2": input_2}
+model = Model(inputs, output)
+```
+
+model 에 input 입력시 list 로 입력 가능
+
+```python
+output = layer1 + layer2
+inputs = [input_1, input_2]
+model = Model(inputs, output)
+```
+
+
+
+### Reference
+
+[offical tensorflow guide](https://www.tensorflow.org/guide/keras/functional#manipulate_complex_graph_topologies)
+
+1. 
 
