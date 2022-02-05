@@ -6,9 +6,8 @@ keras 기본 사용은 아래 3가지 설정으로 되어 있음
 2. layer 연결 또는 연산
 3. output 설정(single output, multi output)
 4. Model 생성 및 실행
-
 5. Compile (for deep learning)
-
+referece by tensorflow officaial tutorial : [Keras > Functional API](https://www.tensorflow.org/guide/keras/functional)
 
 
 ## 1.  input node 설정(single input, multi input)
