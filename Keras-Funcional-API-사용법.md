@@ -30,6 +30,15 @@ x1 = Input(shape=[], name='x1')
 x2 = Input(shape=[], name='x2')
 ```
 
+### 1.3 Input Datatype
+
+> Input Datartype 으로는 tuple, list 가 가능하다. ㅁ
+
+```
+x1 = Input(shape=(256,), name='x1')
+x1 = Input(shape=[256], name='x1')
+```
+
 
 
 ## 2 . 여러 layer 연결 또는 연산
@@ -81,10 +90,6 @@ output1 = layer2
 output2 = layer3
 ```
 
-
-
-
-
 ### Model 생성
 
 1. single input, single output
@@ -94,7 +99,7 @@ output2 = layer3
    from tensorflow.keras.layers import Input, Dense
    import tensorflow as tf
    
-   input_ = Input(shape=[784])
+   input_ = Input(shape=[784], name='input_')
    layer1 = Dense(units=256, activation='relu')(input_)
    layer2 = Dense(units=256, activation='relu')(layer1)
    layer3 = Dense(units=10, activation='relu')(layer2)
@@ -117,14 +122,16 @@ output2 = layer3
    from tensorflow.keras.layers import Input, Dense
    import tensorflow as tf
    
-   input_ = Input(shape=[784])
-   layer1 = Dense(units=256, activation='relu')(input_)
-   layer2 = Dense(units=256, activation='relu')(layer1)
-   layer3 = Dense(units=10, activation='relu')(layer2)
-   output = layer3
+   input_1 = Input(shape=[784], name='input_1')
+   layer1 = Dense(units=10, activation='relu')(input_1)
    
-   # model 생성 
-   model = Model(input_, output)
+   input_2 = Input(shape=[784], name='input_2')
+   layer2 = Dense(units=10, activation='relu')(input_2)
+   
+   
+   output = layer1 + layer2
+   inputs = {"input_1": input_1, "input_2": input_2}
+   model = Model(inputs, output)
    
    # model 실행
    x = tf.zeros(shape=[1, 784])
@@ -148,12 +155,14 @@ from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense
 import tensorflow as tf
 
+# multi input 
 input_1 = Input(shape=[784])
 layer1 = Dense(units=10, activation='relu')(input_1)
 
 input_2 = Input(shape=[784])
 layer2 = Dense(units=10, activation='relu')(input_2)
 
+# single output
 output = layer1 + layer2
 inputs = {"input_1": input_1, "input_2": input_2}
 model = Model(inputs, output)
@@ -168,6 +177,40 @@ print(model.predict(input_values))
 print(model(input_values))
 
 ```
+
+
+
+- Multi input, multi output
+
+  ```python
+  from tensorflow.keras.models import Model
+  from tensorflow.keras.layers import Input, Dense
+  import tensorflow as tf
+  
+  # multi input 
+  input_1 = Input(shape=[784])
+  output_1 = Dense(units=10, activation='relu', name='output_1')(input_1)
+  
+  input_2 = Input(shape=[784])
+  output_2 = Dense(units=10, activation='relu', name='output_2')(input_2)
+  
+  # single output
+  inputs = {"input_1": input_1, "input_2": input_2}
+  outputs = {"output_1": output_1, "output_2": output_2}
+  model = Model(inputs, output)
+  
+  x = tf.zeros(shape=[1, 784])
+  input_values = {"input_1": x, "input_2": x}
+  
+  # model 실행 : __call__() => numpy 
+  print(model.predict(input_values))
+  
+  # model 실행 : Model.predict() => tensor 
+  print(model(input_values))
+  
+  ```
+
+  
 
 
 
