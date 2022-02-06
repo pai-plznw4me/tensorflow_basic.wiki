@@ -1,13 +1,31 @@
 # keras  기본 사용법
 
-keras 기본 사용은 아래 3가지 설정으로 되어 있음
+keras는 아래 7가지 순서대로 생성 할 수 있다. 
 
-1.  input node 설정(single input, multi input)
+1.  input node 설정
 2. layer 연결 또는 연산
-3. output 설정(single output, multi output)
+3. output 설정
 4. Model 생성 및 실행
 5. Compile (for deep learning)
+6. Training 
+7. Evaluation
+
 referece by tensorflow officaial tutorial : [Keras > Functional API](https://www.tensorflow.org/guide/keras/functional)
+
+위 과정을 따라 Keras 을 사용하는데 있어 크게 4가지로 분류 된다. 
+
+1. single input, single output
+2. single input, Multi output
+3. Multi input, single output
+4. Multi input, Multi output
+
+하지만 여기서는 대표적으로 2가지 과정만 살펴본다. 
+
+1. single input, single output 
+2. Multi input, Multi output
+
+
+
 
 
 ## 1.  input node 설정(single input, multi input)
