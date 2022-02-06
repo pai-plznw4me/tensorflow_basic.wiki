@@ -6,3 +6,6 @@
  - [Model](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model)
  - [Model 사용 패턴](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model-pattern)
  - [Layer](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-layer)
+
+# Algorithm
+ - [Cross Entropy](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Cross-Entropy)
