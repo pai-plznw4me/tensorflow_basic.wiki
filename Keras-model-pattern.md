@@ -1,6 +1,7 @@
 ## 사용 패턴
 1. skeleton code
 2. dynamic input, static input
+3. Model 이어 붙이기
 ### Skeleton code
 
 ```python
