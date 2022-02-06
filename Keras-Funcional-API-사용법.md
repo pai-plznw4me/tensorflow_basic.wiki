@@ -52,9 +52,9 @@ y = x1 + x2
 
 ### 2.2 여러 Layer 연결
 
-```
+```python
 input_ = Input(shape=[784])
-layer1 = Desne(units=256, activation='relu')
+layer1 = Desne(units=256, activation='relu')(input_)
 layer2 = Desne(units=256, activation='relu')(layer1)
 layer3 = Desne(units=256, activation='relu')(layer2)
 
@@ -66,7 +66,7 @@ layer3 = Desne(units=256, activation='relu')(layer2)
 
 ### 3.1 single output
 
-```
+```python
 input_ = Input(shape=[784])
 layer1 = Desne(units=256, activation='relu')
 layer2 = Desne(units=256, activation='relu')(layer1)
@@ -79,7 +79,7 @@ output = layer3
 
 ### 3.2 multi output
 
-```
+```python
 input_ = Input(shape=[784])
 layer1 = Desne(units=256, activation='relu')
 layer2 = Desne(units=256, activation='relu')(layer1)
