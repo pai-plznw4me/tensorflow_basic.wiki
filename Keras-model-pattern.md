@@ -1,8 +1,8 @@
 ## 사용 패턴
 1. custom model skeleton code
 2. dynamic input, static input
-4. Model 이어 붙이기 
-3. Custom Model 이어 붙이기 
+3. Model 이어 붙이기 
+4. Custom Model 이어 붙이기 
 
 ### Skeleton code
 
@@ -71,7 +71,7 @@ if __name__ == '__main__':
     print(dnn(batch_xs))
 ```
 
-## Static input
+### Static input
 ```python
 import tensorflow as tf
 import numpy as np
@@ -122,8 +122,8 @@ if __name__ == '__main__':
 
 ```
 
-
-```
+### 4. Custom Model 이어 붙이기 
+```python
 from tensorflow.keras.layers import Layer, Input
 import tensorflow as tf
 from tensorflow.keras.datasets.mnist import load_data
