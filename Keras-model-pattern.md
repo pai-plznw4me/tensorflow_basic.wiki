@@ -68,7 +68,7 @@ if __name__ == '__main__':
     print(dnn(batch_xs))
 ```
 
-## Static 
+## Static input
 ```python
 import tensorflow as tf
 import numpy as np
