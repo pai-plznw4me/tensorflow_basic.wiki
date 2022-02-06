@@ -1,6 +1,6 @@
 1. get_config / from_config 
 
-모델의 생성자로 입력 받는 값을 config 파일로 저장할 수 있다.  
+Layer 또는 Model 생성자 argument 값을 config 파일로 저장 할 수 있다.  
 생성한 config 파일로 같은 Instance 을 생성할 수 있다. 
 
 ```python
