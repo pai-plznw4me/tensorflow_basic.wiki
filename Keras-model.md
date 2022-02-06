@@ -10,6 +10,7 @@ Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 
 
 <details> 
 <summary>기본코드</summary>
+
 ```python
 from tensorflow.keras.layers import Layer
 import tensorflow as tf
@@ -58,3 +59,34 @@ if __name__ == '__main__':
 ```
 </details>
 
+
+### 1. tf.Variable 관리
+- keras.Model 내 생성된 변수 관리
+
+1.1 trainable weights 접근 하기
+```python
+model = Model(input_, output_)
+dnn.trainable_weights
+```
+
+1.2 non trainable weights 접근 하기
+```python
+model = Model(input_, output_)
+dnn.non_trainable_weights
+```
+
+1.3 model 에서 weights 값 가져오기
+```python
+model = Model(input_, output_)
+model.get_weights()
+```
+
+1.4 model 에서 weights 값 변경 하기
+4.6 model 에서 weights 변경 하기
+```python
+model = Model(input_, output_)
+model.set_weights()
+```
+
+
+```
