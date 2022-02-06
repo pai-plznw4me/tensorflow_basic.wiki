@@ -9,7 +9,9 @@ Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 
 
 
 ## 사용 패턴
-1. dynamic input, static input
+1. skeleton code
+2. dynamic input, static input
+
 
 ### Dynamic input
 ```python
