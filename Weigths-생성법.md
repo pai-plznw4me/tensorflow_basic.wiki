@@ -24,5 +24,14 @@ class CustomDense(layers.Layer):
 
     def call(self, inputs):
         return tf.matmul(inputs, self.w) + self.b
-
 ```
+
+## initial 설정 하는 법
+1. 직적접으로 초기 변수를 설정 하는법 
+```
+tf.initializers.glorotuniform()
+```
+
+2. tf.initializer 사용법 
+
+3. tf.keras.initializer 사용법
