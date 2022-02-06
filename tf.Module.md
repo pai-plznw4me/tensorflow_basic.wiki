@@ -1,5 +1,5 @@
-tf.Module 을 사용하면 `tf.Variable` 관리를 쉽게 해준다.
-Model 내 class 변수인 `Model.trainables`, `Model.non_trainables`, `Model.variables` 로 모델 내 `tf.Variable` 을 관리 가능하다.
+tf.Module 을 사용하면 `tf.Variable` 관리를 쉽게 해준다.<br>
+Model 내 class 변수 `Model.trainables`, `Model.non_trainables`, `Model.variables` 로 모델 내 `tf.Variable` 을 관리 가능하다.
 
 ### 사용 패턴 1 : static input
 
