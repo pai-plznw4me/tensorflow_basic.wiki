@@ -4,4 +4,4 @@
 
 # Tensorflow Keras
  - [Model](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model)
- - [Layer]()
+ - [Layer](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-layer)
