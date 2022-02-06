@@ -82,11 +82,22 @@ model.get_weights()
 ```
 
 1.4 model 에서 weights 값 변경 하기
-4.6 model 에서 weights 변경 하기
 ```python
 model = Model(input_, output_)
-model.set_weights()
+model.set_weights(model.get_weights())
 ```
 
 
+### 2. layers 에 접근하기
+2.1 모든 layers 정보 가져오기
+```python
+dnn = Model(input_, output_)
+dnn.layers
 ```
+
+2.2 특정 layer 에 이름으로 접근하기
+```python
+dnn.get_layer('dense')
+```
+
+
