@@ -1,6 +1,6 @@
-Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 있는 여러가지 기능을 제공한다. 
-
-Model 생성 방법에 따른 분류로 `Functional Model API` 와 `Custom Model API` 로 나눌수 있다.
+Keras Model 은 여러개의 Layer 을 하나로 모듈로 관리할 수 있도록 편리한 기능을 제공하는 class 이다.  
+Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 있는 여러가지 기능을 제공한다.   
+Model 생성 방법에 따른 분류로 `Functional Model API` 와 `Custom Model API` 로 나눌수 있다.  
 
 <details> 
 <summary>기본코드</summary>
