@@ -164,7 +164,7 @@ model.set_weights()
 ```
 
 4.7
-
+: 아래 코드를 통해 다 4.1~4.6 을 모두 배울수 있다. 
 ```python
 from tensorflow.keras.layers import Layer
 import tensorflow as tf
