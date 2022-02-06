@@ -106,7 +106,7 @@ dnn.get_layer('dense')
 
 ## 4. 
 ```python
-    dense = Dense(256)
-    config = dense.get_config()
-    Dense.from_config(config)
+dnn = Model(input_, output_)
+config = dnn.get_config()
+Model.from_config(config)
 ```
