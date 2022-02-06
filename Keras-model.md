@@ -103,3 +103,10 @@ dnn.get_layer('dense')
 ## 3. build() 을 활용한 weight 초기 생성 기능
 [Keras model pattern> Dynamic input 참조](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model-pattern#dynamic-input)
 
+
+## 4. 
+```python
+    dense = Dense(256)
+    config = dense.get_config()
+    Dense.from_config(config)
+```
