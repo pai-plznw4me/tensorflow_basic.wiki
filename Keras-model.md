@@ -60,7 +60,7 @@ if __name__ == '__main__':
 </details>
 
 
-### 1. tf.Variable 관리
+## 1. tf.Variable 관리
 - keras.Model 내 생성된 변수 관리
 
 1.1 trainable weights 접근 하기
@@ -88,7 +88,7 @@ model.set_weights(model.get_weights())
 ```
 
 
-### 2. layers 에 접근하기
+## 2. layers 에 접근하기
 2.1 모든 layers 정보 가져오기
 ```python
 dnn = Model(input_, output_)
@@ -100,4 +100,6 @@ dnn.layers
 dnn.get_layer('dense')
 ```
 
+## 3. build() 을 활용한 weight 초기 생성 기능
+[Keras model pattern> Dynamic input 참조](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model-pattern#dynamic-input)
 
