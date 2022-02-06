@@ -1,12 +1,12 @@
-tensorflow 의 tf.Module 에 해당 하는 것들이 keras 에서는 Layer 라고 생각하면 된다. 
-keras Layer 를 여러개 모아놓은 것들이 Model 이라고 생각하면 된다. 
+Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 있는 여러가지 기능을 제공한다. 
 
-1. trainable , non_trainable, 변수 관리 기능 
-2. Layer Instance 관리 기능
+## 제공하는 대표 기능
+1. class 변수를 통한 tf.Variables 관리
+2. weights 생성 기능
 3. 모델끼리 이어 붙이기
 4. 모델 내 layer 접근 하기
 
-## Dynamic 
+### Dynamic input
 ```python
 from tensorflow.keras.layers import Layer
 import tensorflow as tf
