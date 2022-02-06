@@ -104,3 +104,10 @@ if __name__ == '__main__':
 
 
 ```
+
+3. layers 에 접근하기
+
+```python
+for layer in dnn.layers:
+    print(layer)
+```
