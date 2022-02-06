@@ -3,5 +3,5 @@
  - [Gradient Update](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Gradient-Update)
 
 # Tensorflow Keras
- - [Model]()
+ - [Model](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model)
  - [Layer]()
