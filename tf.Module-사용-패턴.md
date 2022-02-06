@@ -1,11 +1,7 @@
 # tf.Module
 
-딥러닝 모델이 복잡해지면 관리해야 할 변수들이 많아집니다. 
-
-이런 변수들을 효율적으로 관리하기 위해 tf.Module 을 사용합니다. 
-
-tf.Module 들을 상속받은 클래스 내 모든 tf.Variables 들을 하나의 변수에 관리 할 수 있습니다.
-상위 tf.Module 을 상속받는 클래스에서 하위 tf.Module 을 상속받는 subclass 서브 모듈들도 관리할 수 있습니다.
+tf.Module 을 사용하면 `tf.Variable` 관리를 쉽게 해준다.
+Model 내 class 변수인 `Model.trainables`, `Model.non_trainables`, `Model.variables` 로 모델 내 `tf.Variable` 을 관리 가능하다.
 
 ### 사용 패턴 1 : static input
 
