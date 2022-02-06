@@ -4,7 +4,7 @@ keras Layer 를 여러개 모아놓은 것들이 Model 이라고 생각하면 �
 1. trainable , non_trainable, 변수 관리 기능 
 2. Layer Instance 관리 기능
 3. 모델끼리 이어 붙이기
-
+4. 모델 내 layer 접근 하기
 
 ## Dynamic 
 ```python
@@ -105,9 +105,63 @@ if __name__ == '__main__':
 
 ```
 
-3. layers 에 접근하기
-
+3. 모델 이어 붙이기
 ```python
-for layer in dnn.layers:
+input_ = Input(shape=[])
+dense = Dense(units=256)(input_)
+model_1 = Model(input_, dense)
+
+Dense()(model_1.output)
+Model(model_1.output, )
+```
+
+
+
+4. layers 에 접근하기
+4.1 모든 layers 정보 가져오기
+```python
+dnn = Model(input_, output_)
+dnn.layers
+```
+
+4.2 특정 layer 에 이름으로 접근하기
+```python
+for layer in :
     print(layer)
 ```
+
+
+
+4.3 trainable weights 접근 하기
+```python
+dnn.trainable_weights
+```
+
+4.3 non trainable weights 접근 하기
+```python
+dnn.non_trainable_weights
+```
+
+
+4.4 layer 에서 weights 정복 가져오기
+```python
+model = Model(input_, output_)
+target_layer = model.get_layer('dense')
+target_layer.get_weights()
+```
+
+4.5 model 에서 weights 정보 가져오기
+```python
+model = Model(input_, output_)
+model.get_weights
+```
+
+4.6 model 에서 weights 변경 하기
+```python
+model = Model(input_, output_)
+model.set_weights()
+
+```
+
+4.7 
+
