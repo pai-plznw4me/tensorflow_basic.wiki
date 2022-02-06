@@ -104,9 +104,11 @@ dnn.get_layer('dense')
 [Keras model pattern> Dynamic input 참조](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model-pattern#dynamic-input)
 
 
-## 4. 
+## 4. get_config, from_config 을 활용한 model clone 기능
 ```python
 dnn = Model(input_, output_)
 config = dnn.get_config()
 Model.from_config(config)
 ```
+
+## 5. Model
