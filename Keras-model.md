@@ -1,5 +1,7 @@
 Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 있는 여러가지 기능을 제공한다. 
 
+생성 방법에 따른 분류로 `Functional API` 와 `Custom API` 로 나눌수 있다.
+
 <details> 
 <summary>기본코드</summary>
 
