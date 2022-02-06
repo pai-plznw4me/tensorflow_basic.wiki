@@ -1,3 +1,4 @@
+# Instance clone
 1. get_config / from_config 
 
 Layer 또는 Model 생성자 argument 값을 config 파일로 저장 할 수 있다.  
