@@ -86,6 +86,8 @@ model.set_weights(model.get_weights())
 
 
 2. Keras Layer 관리
+
+
 3. build() 을 활용한 weight 초기 생성 기능
 4. get_config, from_config 을 활용한 model clone 기능
 5. 모델 이어 붙이기
