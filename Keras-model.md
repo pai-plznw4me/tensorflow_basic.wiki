@@ -8,10 +8,7 @@ Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 
 5. 모델 이어 붙이기
 
 
-<details>
-  <summary>기본코드</summary>
- 
-
+<details> <summary>기본코드</summary>
 ```python
 from tensorflow.keras.layers import Layer
 import tensorflow as tf
@@ -57,9 +54,14 @@ if __name__ == '__main__':
     # DNN Model
     dnn = DNN('dynamic dnn')
     print(dnn(batch_xs))
-</details>```
+```
+</details>
 
 
+
+
+### 1. tf.Variable 관리
+- rkeras.Model 내 생성된 
 
 ```python
 input_ = Input(shape=[])
@@ -178,7 +180,5 @@ if __name__ == '__main__':
     print(dense_bias)
 
     # Set weights zero in model
-    dnn.set_weights([np.zeros_like(var) for var in dense_variables])
-    
-
+    dnn.set_weights([np.zeros_like(var) for var in dense_variables]) 
 ```
