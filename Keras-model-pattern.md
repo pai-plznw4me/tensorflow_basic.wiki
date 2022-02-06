@@ -1,5 +1,6 @@
 ## 사용 패턴
 1. custom model skeleton code
+2. 일반적인 tf.keras.Model 사용법
 2. dynamic input, static input
 3. Model 이어 붙이기 
 4. Custom Model 이어 붙이기 
