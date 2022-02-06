@@ -80,22 +80,12 @@ model.get_weights()
 model = Model(input_, output_)
 model.set_weights(model.get_weights())
 ```
-
-
 </details> 
 
 
-2. Keras Layer 관리
+<details>
+<summary> 2. Keras Layer 관리 </summary>
 
-
-3. build() 을 활용한 weight 초기 생성 기능
-4. get_config, from_config 을 활용한 model clone 기능
-5. 모델 이어 붙이기
-
-
-
-
-## 2. layers 에 접근하기
 2.1 모든 layers 정보 가져오기
 ```python
 dnn = Model(input_, output_)
@@ -106,16 +96,32 @@ dnn.layers
 ```python
 dnn.get_layer('dense')
 ```
+</details>
 
-## 3. build() 을 활용한 weight 초기 생성 기능
+<details>
+<summary> 3. build() 을 활용한 weight 초기 생성 기능 </summary>
+
 [Keras model pattern> Dynamic input 참조](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model-pattern#dynamic-input)
+</details>
 
+<details>
+<summary> 4. get_config, from_config 을 활용한 model clone 기능 </summary>
 
-## 4. get_config, from_config 을 활용한 model clone 기능
 ```python
 dnn = Model(input_, output_)
 config = dnn.get_config()
 Model.from_config(config)
 ```
 
-## 5. Model
+</details>
+
+<details>
+<summary> 5. 모델 이어 붙이기 </summary>
+
+[Keras model pattern](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-model-pattern)
+
+4. Model 이어 붙이기
+5. Custom Model 이어 붙이기 
+
+</details>
+
