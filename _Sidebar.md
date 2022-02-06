@@ -11,3 +11,5 @@
  - [Cross Entropy](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Cross-Entropy)
 
 ### Keras Functional API tutorial
+ - [intro](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-Functional-API-tutorial)
+ - [] 
