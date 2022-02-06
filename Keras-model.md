@@ -1,13 +1,5 @@
 Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 있는 여러가지 기능을 제공한다. 
 
-## 제공하는 대표 기능
-1. `tf.Variables` 관리
-2. Keras Layer 관리
-3. build() 을 활용한 weight 초기 생성 기능
-4. get_config, from_config 을 활용한 model clone 기능
-5. 모델 이어 붙이기
-
-
 <details> 
 <summary>기본코드</summary>
 
@@ -60,7 +52,9 @@ if __name__ == '__main__':
 </details>
 
 
-## 1. tf.Variable 관리
+<details> 
+<summary>1. tf.Variables 관리</summary>
+
 - keras.Model 내 생성된 변수 관리
 
 1.1 trainable weights 접근 하기
@@ -86,6 +80,17 @@ model.get_weights()
 model = Model(input_, output_)
 model.set_weights(model.get_weights())
 ```
+
+
+</details> 
+
+
+2. Keras Layer 관리
+3. build() 을 활용한 weight 초기 생성 기능
+4. get_config, from_config 을 활용한 model clone 기능
+5. 모델 이어 붙이기
+
+
 
 
 ## 2. layers 에 접근하기
