@@ -3,9 +3,11 @@ Keras Model은 tf.Variable 의 관리 및 Keras Layer 을 쉽게 관리 할 수 
 ## 제공하는 대표 기능
 1. class 변수를 통한 tf.Variables 관리
 2. weights 생성 기능
-3. 모델끼리 이어 붙이기
+3. model clone
 4. 모델 내 layer 접근 하기
 
+
+## 사용 패턴
 ### Dynamic input
 ```python
 from tensorflow.keras.layers import Layer
