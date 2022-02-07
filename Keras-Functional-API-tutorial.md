@@ -1,13 +1,13 @@
 # keras  기본 사용법
 
-keras는 아래 7가지 순서대로 생성 할 수 있다. 
+keras는 아래 6가지 순서대로 생성 할 수 있다. 
 
 1.  input node 설정
 2. layer 연결 또는 output 설정
-4. Model 생성 및 실행
-5. Compile (for deep learning)
-6. Training 
-7. Evaluation
+3. Model 생성 및 실행
+4. Compile (for deep learning)
+5. Training 
+6. Evaluation
 
 referece by tensorflow officaial tutorial : [Keras > Functional API](https://www.tensorflow.org/guide/keras/functional)
 
