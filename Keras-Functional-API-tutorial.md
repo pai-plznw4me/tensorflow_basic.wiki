@@ -3,8 +3,7 @@
 keras는 아래 7가지 순서대로 생성 할 수 있다. 
 
 1.  input node 설정
-2. layer 연결 또는 연산
-3. output 설정
+2. layer 연결 또는 output 설정
 4. Model 생성 및 실행
 5. Compile (for deep learning)
 6. Training 
