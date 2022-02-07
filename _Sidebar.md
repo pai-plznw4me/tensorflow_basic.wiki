@@ -12,5 +12,5 @@
 
 ### Keras Functional API tutorial
  - [intro](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Keras-Functional-API-tutorial)
- - [single input, single output]()
+ - [single input, single output](https://github.com/pai-plznw4me/tensorflow_basic/wiki/Single-input,-Single-output)
  - [multi input, multi output]()
